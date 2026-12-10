@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const { query } = require('../config/db');
 const { enviarCodigoVerificacion } = require('../utils/mailer');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'secreto_vibecode_sicopv_2026';
+const { jwtSecret: JWT_SECRET } = require('../config/env');
 
 // POST /api/auth/login
 exports.login = async (req, res) => {

@@ -1,6 +1,5 @@
 const jwt = require('jsonwebtoken');
-
-const JWT_SECRET = process.env.JWT_SECRET || 'secreto_vibecode_sicopv_2026';
+const { jwtSecret: JWT_SECRET } = require('../config/env');
 
 // Verifica el JWT enviado como: Authorization: Bearer <token>
 exports.verificarToken = (req, res, next) => {

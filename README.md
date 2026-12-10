@@ -117,12 +117,18 @@ Levantar el entorno completo e integrado:
 # 1. Posicionarse en la raíz del repositorio
 cd sicopv-backend
 
-# 2. Iniciar todos los contenedores en segundo plano
+# 2. Crear el archivo de entorno (no se versiona)
+cp .env.example .env
+# Editar .env y definir POSTGRES_PASSWORD y JWT_SECRET.
+# Generar el secreto con:
+#   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+
+# 3. Iniciar todos los contenedores en segundo plano
 docker compose up --build -d
 
-# 3. Puntos de acceso:
+# 4. Puntos de acceso:
 # - Frontend Web:            http://localhost:3000/frontend/login/login.html
 # - API REST Node.js:        http://localhost:3000/api
 # - WebSocket STOMP Spring:  ws://localhost:8080/ws-sicopv (HTTP Handshake: http://localhost:8080/ws-sicopv)
-# - Base de Datos PostgreSQL: localhost:5432 (BD: sicopv_db, Usuario: postgres, Clave: admin)
+# - Base de Datos PostgreSQL: localhost:5432 (BD: sicopv_db, Usuario: postgres, Clave definida en .env)
 ```

@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { jwtSecret } = require('../config/env');
 
 const verificarToken = (req, res, next) => {
   const authHeader = req.headers['authorization'];
@@ -9,7 +10,7 @@ const verificarToken = (req, res, next) => {
   }
 
   try {
-    const verificado = jwt.verify(token, process.env.JWT_SECRET || 'secreto_vibecode_sicopv_2026');
+    const verificado = jwt.verify(token, jwtSecret);
     req.usuario = verificado;
     next();
   } catch (err) {

@@ -1,6 +1,7 @@
 const pool = require('../config/db');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { jwtSecret } = require('../config/env');
 
 const login = async (req, res) => {
   const { correo, password } = req.body;
@@ -18,7 +19,7 @@ const login = async (req, res) => {
 
     const token = jwt.sign(
       { id: usuario.id, rol: usuario.rol },
-      process.env.JWT_SECRET || 'secreto_sicopv',
+      jwtSecret,
       { expiresIn: '8h' }
     );
 

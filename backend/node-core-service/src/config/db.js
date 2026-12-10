@@ -1,13 +1,10 @@
 const { Pool } = require('pg');
+const env = require('./env');
 
 // Única fuente de verdad: PostgreSQL. No existe capa de datos simulada ni
 // usuarios semilla inyectados en runtime; los datos viven en la base.
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '5432', 10),
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'admin',
-  database: process.env.DB_NAME || 'sicopv_db',
+  ...env.db,
   connectionTimeoutMillis: 5000,
 });
 
@@ -18,7 +15,7 @@ pool.on('error', (err) => {
 // Comprobación de conexión (solo diagnóstico al arranque)
 pool.connect()
   .then(client => {
-    console.log('[DB] Conectado exitosamente a PostgreSQL (' + (process.env.DB_HOST || 'localhost') + ':' + (process.env.DB_PORT || '5432') + ')');
+    console.log('[DB] Conectado exitosamente a PostgreSQL (' + env.db.host + ':' + env.db.port + ')');
     client.release();
   })
   .catch(err => {

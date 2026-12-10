@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const authController = require('../controllers/authController');
 const { verificarToken, verificarTokenOpcional, autorizar } = require('../middlewares/authMiddleware');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'secreto_vibecode_sicopv_2026';
+const { jwtSecret: JWT_SECRET } = require('../config/env');
 
 // Middleware restrictivo para política de aprovisionamiento de cuentas:
 // Solo un usuario autenticado con rol ADMIN puede crear cuentas.
